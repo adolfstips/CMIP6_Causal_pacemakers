@@ -1,0 +1,253 @@
+==============================================================================
+CMIP6 CAUSAL PACEMAKERS - MASTER PIPELINE EXECUTION LOG
+Started at: 2026-11-21 08:39:23 
+Mode:       FULL COMPUTATION + PLOTS & TABLES 
+==============================================================================
+
+------------------------------------------------------------------------------
+[Step 00] 00_prepare_ensemble_tas.R
+Task:     Curate 29-model CMIP6 + HadCRUT5 annual GMST anomalies
+Saved ECS Registry: 29 models selected (ECS range: 1.83 K to 5.63 K)
+  [OK] Extracted INM_CM4_8          (ECS = 1.83 K)
+  [OK] Extracted INM_CM5_0          (ECS = 1.92 K)
+  [OK] Extracted CAMS_CSM1_0        (ECS = 2.29 K)
+  [OK] Extracted NorESM2_MM         (ECS = 2.50 K)
+  [OK] Extracted NorESM2_LM         (ECS = 2.54 K)
+  [OK] Extracted GFDL_ESM4          (ECS = 2.60 K)
+  [OK] Extracted MIROC6             (ECS = 2.61 K)
+  [OK] Extracted GISS_E2_1_G        (ECS = 2.72 K)
+  [OK] Extracted FGOALS_g3          (ECS = 2.88 K)
+  [OK] Extracted MPI_ESM1_2_HR      (ECS = 2.98 K)
+  [OK] Extracted FGOALS_f3_L        (ECS = 3.00 K)
+  [OK] Extracted MPI_ESM1_2_LR      (ECS = 3.00 K)
+  [OK] Extracted BCC_CSM2_MR        (ECS = 3.04 K)
+  [OK] Extracted MRI_ESM2_0         (ECS = 3.15 K)
+  [OK] Extracted AWI_CM_1_1_MR      (ECS = 3.16 K)
+  [OK] Extracted CMCC_CM2_SR5       (ECS = 3.52 K)
+  [OK] Extracted MCM_UA_1_0         (ECS = 3.65 K)
+  [OK] Extracted ACCESS_ESM1_5      (ECS = 3.87 K)
+  [OK] Extracted EC_Earth3          (ECS = 4.26 K)
+  [OK] Extracted IPSL_CM6A_LR       (ECS = 4.56 K)
+  [OK] Extracted ACCESS_CM2         (ECS = 4.72 K)
+  [OK] Extracted NESM3              (ECS = 4.72 K)
+  [OK] Extracted KACE_1_0_G         (ECS = 4.75 K)
+  [OK] Extracted CNRM_CM6_1         (ECS = 4.83 K)
+  [OK] Extracted CESM2              (ECS = 5.15 K)
+  [OK] Extracted UKESM1_0_LL        (ECS = 5.34 K)
+  [OK] Extracted HadGEM3_GC31_LL    (ECS = 5.55 K)
+  [OK] Extracted CanESM5            (ECS = 5.62 K)
+  [OK] Extracted CIESM              (ECS = 5.63 K)
+
+Saved Annual Ensemble Matrix: 174 Years (1850-2023) x 31 Columns (Observed + 29 Models)
+Saved MD-IF Ready Matrix: 170 Years (1850-2019) x 35 Columns
+[Step 00] Finished in 0.41 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 01] 01_run_ensemble_MDIF.R
+Task:     Run 29-model ensemble MD-IF analysis & plot Figure 01
+Merged in memory: 150 years (1870-2019) across Observed + 29 CMIP6 models
+
+=== ENSEMBLE MD-IF SUMMARY (1870-2019) ===
+    Driver N_Models Ens_Mean_Tau Ens_SD_Tau Ens_CI95_Tau Ens_Median_Tau Ens_Min_Tau
+1  Aerosol       29      -0.0776     0.0399       0.0145        -0.0868     -0.1376
+2      GHG       29       0.3495     0.0327       0.0119         0.3550      0.2509
+3    Solar       29       0.0043     0.0038       0.0014         0.0037     -0.0017
+4 Volcanic       29       0.0120     0.0095       0.0035         0.0096      0.0000
+  Ens_Max_Tau Pct_Sig_Models Obs_Tau Obs_Err95 Obs_Sig
+1      0.0000           69.0 -0.0581    0.0528    TRUE
+2      0.3992          100.0  0.3610    0.1096    TRUE
+3      0.0131            6.9  0.0050    0.0097   FALSE
+4      0.0363           82.8  0.0041    0.0031    TRUE
+[Step 01] Finished in 1.78 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 02] 02_calc_SSA_all_indices.R
+Task:     Isolate AMO, PDO & SOI modes via Singular Spectrum Analysis (SSA)
+======================================================================
+RUNNING UNIFIED SSA PIPELINE (AMO, PDO, SOI)
+======================================================================
+  [OK] AMO | Observed   | L=84 | EV=1-2 | Period= 69.0 yr | Var=56.9% | w-corr=0.025
+  [OK] AMO | CanESM5    | L=88 | EV=1-2 | Period= 87.7 yr | Var=28.0% | w-corr=0.118
+  [OK] AMO | EC_Earth3  | L=88 | EV=1-2 | Period=111.1 yr | Var=75.8% | w-corr=0.013
+  [OK] AMO | MIROC6     | L=88 | EV=2-3 | Period= 17.1 yr | Var=10.9% | w-corr=0.036
+  [OK] AMO | CESM2      | L=88 | EV=2-3 | Period= 15.8 yr | Var=11.5% | w-corr=0.126
+  [OK] PDO | Observed   | L=79 | EV=1-2 | Period= 51.3 yr | Var=18.1% | w-corr=0.061
+  [OK] PDO | CanESM5    | L=88 | EV=1-2 | Period=196.1 yr | Var=38.2% | w-corr=0.157
+  [OK] PDO | EC_Earth3  | L=88 | EV=1-2 | Period=140.3 yr | Var=38.0% | w-corr=0.038
+  [OK] PDO | MIROC6     | L=88 | EV=1-2 | Period= None yr | Var=22.5% | w-corr=0.122 [FALLBACK: 5.2 yr]
+  [OK] PDO | CESM2      | L=88 | EV=1-2 | Period= 24.5 yr | Var=17.1% | w-corr=0.052
+  [OK] SOI | Observed   | L=80 | EV=1-2 | Period=  6.2 yr | Var= 8.2% | w-corr=0.165
+  [OK] SOI | CanESM5    | L=88 | EV=6-7 | Period=  7.2 yr | Var= 4.7% | w-corr=0.305
+  [OK] SOI | EC_Earth3  | L=88 | EV=2-3 | Period=  5.4 yr | Var=10.7% | w-corr=0.058
+  [OK] SOI | MIROC6     | L=88 | EV=1-2 | Period=  5.2 yr | Var=26.3% | w-corr=0.151
+  [OK] SOI | CESM2      | L=88 | EV=1-2 | Period=  3.3 yr | Var= 8.7% | w-corr=0.213
+
+Assembling 1870-2019 RAW and SSA Grand Matrices in ./output/ (base forcings/GMST from ./input/MD_IF_Grand_Matrix_1870_2019_old.csv)...
+  -> Saved unfiltered RAW Grand Matrix : ./output/MD_IF_Grand_Matrix_RAW_1870_2019.csv (150 yrs x 26 cols)
+  -> Saved SSA-filtered Grand Matrix   : ./output/MD_IF_Grand_Matrix_SSA_1870_2019.csv (150 yrs x 26 cols)
+
+Diagnostic diff of new SSA Grand Matrix vs. legacy input columns (1870-2019):
+  [IDENTICAL] AMO_Observed     : max |diff| = 0.000000
+  [IDENTICAL] PDO_Observed     : max |diff| = 0.000000
+  [IDENTICAL] SOI_Observed     : max |diff| = 0.000000
+  [UPDATED]   AMO_CanESM5      : max |diff| = 1.224200
+  [IDENTICAL] PDO_CanESM5      : max |diff| = 0.000000
+  [IDENTICAL] SOI_CanESM5      : max |diff| = 0.000000
+  [UPDATED]   AMO_EC_Earth3    : max |diff| = 0.263000
+  [IDENTICAL] PDO_EC_Earth3    : max |diff| = 0.000000
+  [IDENTICAL] SOI_EC_Earth3    : max |diff| = 0.000000
+  [UPDATED]   AMO_MIROC6       : max |diff| = 0.214400
+  [IDENTICAL] PDO_MIROC6       : max |diff| = 0.000000
+  [IDENTICAL] SOI_MIROC6       : max |diff| = 0.000000
+
+Done! Saved SSA diagnostics, Grand Matrices in ./output/, and purified .dat series in ./output/ssa_modes/.
+[Step 02] Finished in 0.60 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 03] 03_plot_SSA_panels.R
+Task:     Plot SSA isolated modes (Figure 02) & raw vs. SSA comparison (Figure S1)
+Saved Figure_02 and Figure_S1 to ./figures/!
+[Step 03] Finished in 3.21 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 04] 04_run_MDIF_analysis.R
+Task:     Run 8-variable 1D causal networks & System Impact (Figure 03)
+  Loaded SSA-filtered Grand Matrix: ./output/MD_IF_Grand_Matrix_SSA_1870_2019.csv (150 yrs: 1870-2019)
+
+Running Clean MD-IF & System Impact Analysis...
+
+=== 8-VARIABLE SYSTEM IMPACT SUMMARY (Nats/yr) ===
+ Variable Observed CanESM5 EC_Earth3  MIROC6
+      GHG   0.4117  0.3330    0.4104  0.2854
+  Aerosol   0.0829  0.1634    0.0689  0.1273
+ Volcanic   0.0963  0.0699    0.1953  0.1027
+    Solar   0.0057  0.0075    0.0059  0.0145
+      AMO   0.2144  0.0737    0.0034  0.0001
+      PDO   0.0250  0.0999    0.1918 -1.2073
+      SOI   0.0317  0.0098    0.0051  1.2530
+     GMST  -0.0419 -0.0196   -0.0780 -0.0919
+
+Success! Figure_03 and CSVs saved to ./figures and ./output.
+[Step 04] Finished in 2.96 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 05] 05_calc_2D_spatial_MDIF_SI.R
+Task:     Compute 2D (1x1 deg) spatial MD-IF & local System Impact grids
+Loaded SSA-filtered Grand Matrix: ./output/MD_IF_Grand_Matrix_SSA_1870_2019.csv (150 yrs: 1870-2019)
+
+==============================================================
+Processing Dataset: Observed (HadCRUT.5.1.0.0.analysis.anomalies.1x1.ensemble_ann_mean.nc)
+  Grid: 360 x 180 (64800 cells) | Calendar: standard | Aligned Years: 150 (1870-2019)
+  Progress: lon slice  60 / 360 (17%)
+  Progress: lon slice 120 / 360 (33%)
+  Progress: lon slice 180 / 360 (50%)
+  Progress: lon slice 240 / 360 (67%)
+  Progress: lon slice 300 / 360 (83%)
+  Progress: lon slice 360 / 360 (100%)
+  Saved ./output/spatial_maps/Spatial_MDIF_SI_Observed_1870_2019.rds (Elapsed: 23.8 s)
+
+==============================================================
+Processing Dataset: CanESM5 (cmip6_tas_mon_CanESM5_ssp245.0_1_mean_50_1deg.nc)
+  Grid: 360 x 180 (64800 cells) | Calendar: gregorian | Aligned Years: 150 (1870-2019)
+  Progress: lon slice  60 / 360 (17%)
+  Progress: lon slice 120 / 360 (33%)
+  Progress: lon slice 180 / 360 (50%)
+  Progress: lon slice 240 / 360 (67%)
+  Progress: lon slice 300 / 360 (83%)
+  Progress: lon slice 360 / 360 (100%)
+  Saved ./output/spatial_maps/Spatial_MDIF_SI_CanESM5_1870_2019.rds (Elapsed: 26.6 s)
+
+==============================================================
+Processing Dataset: EC_Earth3 (cmip6_tas_mon_EC-Earth3_ssp245_1_mean_50_1deg.nc)
+  Grid: 360 x 180 (64800 cells) | Calendar: gregorian | Aligned Years: 150 (1870-2019)
+  Progress: lon slice  60 / 360 (17%)
+  Progress: lon slice 120 / 360 (33%)
+  Progress: lon slice 180 / 360 (50%)
+  Progress: lon slice 240 / 360 (67%)
+  Progress: lon slice 300 / 360 (83%)
+  Progress: lon slice 360 / 360 (100%)
+  Saved ./output/spatial_maps/Spatial_MDIF_SI_EC_Earth3_1870_2019.rds (Elapsed: 24.3 s)
+
+==============================================================
+Processing Dataset: MIROC6 (cmip6_tas_mon_MIROC6_ssp245_1_mean_50_000_1deg.nc)
+  Grid: 360 x 180 (64800 cells) | Calendar: gregorian | Aligned Years: 150 (1870-2019)
+  Progress: lon slice  60 / 360 (17%)
+  Progress: lon slice 120 / 360 (33%)
+  Progress: lon slice 180 / 360 (50%)
+  Progress: lon slice 240 / 360 (67%)
+  Progress: lon slice 300 / 360 (83%)
+  Progress: lon slice 360 / 360 (100%)
+  Saved ./output/spatial_maps/Spatial_MDIF_SI_MIROC6_1870_2019.rds (Elapsed: 24.0 s)
+
+=== SPATIAL MD-IF AREA-WEIGHTED SUMMARY ===
+     Dataset   Driver Area_Weighted_Tau Pct_Area_Sig95 Min_Sig_Tau Max_Sig_Tau
+1   Observed      GHG            0.1713           73.4     -0.0904      0.3514
+2   Observed  Aerosol            0.0197           22.0     -0.1190      0.2654
+3   Observed Volcanic            0.0059           26.7     -0.0074      0.0452
+4   Observed    Solar            0.0019            6.1     -0.0251      0.0405
+5   Observed      AMO            0.0274           46.8     -0.0245      0.2449
+6   Observed      PDO            0.0025           20.7     -0.0116      0.0839
+7   Observed      SOI            0.0028           13.2     -0.0189      0.0338
+8    CanESM5      GHG            0.1942           79.7     -0.0275      0.3920
+9    CanESM5  Aerosol           -0.0306           22.8     -0.1273      0.1874
+10   CanESM5 Volcanic            0.0034           16.7     -0.0008      0.0450
+11   CanESM5    Solar            0.0034            6.8     -0.0139      0.0391
+12   CanESM5      AMO            0.0082           18.0     -0.0119      0.1781
+13   CanESM5      PDO            0.0507           27.5     -0.0608      0.2303
+14   CanESM5      SOI            0.0022           12.7     -0.0211      0.0448
+15 EC_Earth3      GHG            0.1219           76.4     -0.0647      0.2952
+16 EC_Earth3  Aerosol            0.0025           13.3     -0.1657      0.2216
+17 EC_Earth3 Volcanic            0.0131           48.4      0.0020      0.0863
+18 EC_Earth3    Solar            0.0034            4.7     -0.0141      0.0434
+19 EC_Earth3      AMO            0.0491           31.6     -0.1900      0.3488
+20 EC_Earth3      PDO            0.0130           11.3     -0.1627      0.3303
+21 EC_Earth3      SOI            0.0029           20.1     -0.0184      0.0607
+22    MIROC6      GHG            0.0945           66.7     -0.0197      0.3119
+23    MIROC6  Aerosol           -0.0091           19.1     -0.0871      0.1426
+24    MIROC6 Volcanic            0.0070           29.1     -0.0129      0.0792
+25    MIROC6    Solar            0.0030            2.5     -0.0144      0.0490
+26    MIROC6      AMO            0.0048           10.2     -0.0100      0.0666
+27    MIROC6      PDO           -0.0489           49.5     -0.2218      0.0322
+28    MIROC6      SOI            0.0556           58.7     -0.0274      0.2136
+[Step 05] Finished in 98.61 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 06] 06_plot_2D_spatial_panels.R
+Task:     Render Robinson 2D spatial causality maps (Figures 04, 05, 06 & S2)
+
+=== LOCAL SYSTEM IMPACT (SI_local) RANGE DIAGNOSTICS ===
+Observed  : min=-0.0733 | p01=-0.0489 | p05=-0.0345 | med=-0.0039 | p95=+0.0251 | p99=+0.0413 | max=+0.0739
+CanESM5   : min=-0.0876 | p01=-0.0436 | p05=-0.0252 | med=+0.0006 | p95=+0.0337 | p99=+0.0526 | max=+0.1208
+EC_Earth3 : min=-0.1412 | p01=-0.0847 | p05=-0.0554 | med=-0.0017 | p95=+0.0256 | p99=+0.0373 | max=+0.0580
+MIROC6    : min=-0.1291 | p01=-0.0736 | p05=-0.0557 | med=-0.0046 | p95=+0.0213 | p99=+0.0342 | max=+0.0575
+
+Rendering Figure 04: External Forcings (GHG [±0.40] & Aerosol [±0.20], 4x2)...
+Rendering Figure 05: Internal Pacemakers (AMO [±0.20] & PDO [±0.16], 4x2)...
+Rendering Figure 06: Active Sources vs. Sinks (TEMP(x,y) -> System SI [±0.08, |SI|>=0.02], 2x2)...
+Rendering Figure S2: Fast & Episodic Drivers (SOI [±0.16], Volcanic [±0.08], Solar [±0.06], 4x3)...
+
+Updated spatial figures (Figure_04, Figure_05, Figure_06, Figure_S2) saved to ./figures/!
+[Step 06] Finished in 25.01 seconds (OK)
+
+------------------------------------------------------------------------------
+[Step 07] 07_generate_all_word_tables.R
+Task:     Generate all 6 publication Word (.docx) tables in ./tables/
+All 6 Word tables successfully saved to ./tables/!
+[Step 07] Finished in 5.83 seconds (OK)
+
+==============================================================================
+PIPELINE EXECUTION SUMMARY
+==============================================================================
+  Step 00 | 00_prepare_ensemble_tas.R        |    0.41 s | OK
+  Step 01 | 01_run_ensemble_MDIF.R           |    1.78 s | OK
+  Step 02 | 02_calc_SSA_all_indices.R        |    0.60 s | OK
+  Step 03 | 03_plot_SSA_panels.R             |    3.21 s | OK
+  Step 04 | 04_run_MDIF_analysis.R           |    2.96 s | OK
+  Step 05 | 05_calc_2D_spatial_MDIF_SI.R     |   98.61 s | OK
+  Step 06 | 06_plot_2D_spatial_panels.R      |   25.01 s | OK
+  Step 07 | 07_generate_all_word_tables.R    |    5.83 s | OK
+------------------------------------------------------------------------------
+Total elapsed time: 138.75 seconds (2.31 minutes)
+Finished at:        2026-11-21 08:41:41 
+Log saved to:       output_collection.txt 
+==============================================================================

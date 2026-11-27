@@ -1,0 +1,16 @@
+"Index","Dataset_Key","Display_Name","Span_Years","N_Years","Window_L","Primary_Mode_Type","Primary_EV_Pair","Primary_Period_Yrs","Actual_Recon_Period","Fallback_Used","Var_Explained_Pct","W_Corr_Residual","Secondary_Mode_Type","Secondary_EV_Pair","Secondary_Period_Yrs"
+"AMO","Observed","Observed (NOAA ERSSTv5)","1856-2022",167,84,"SlowMode (>15 yr)","1-2",69,69,FALSE,56.9,0.025,"NAO Band (2.5-8.5 yr)","None",NA
+"AMO","CanESM5","CanESM5 (High ECS)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",87.7,87.7,FALSE,28,0.118,"NAO Band (2.5-8.5 yr)","None",NA
+"AMO","EC_Earth3","EC-Earth3 (Mid ECS)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",111.1,111.1,FALSE,75.8,0.013,"NAO Band (2.5-8.5 yr)","None",NA
+"AMO","MIROC6","MIROC6 (Low ECS)","1850-2025",176,88,"SlowMode (>15 yr)","2-3",17.1,17.1,FALSE,10.9,0.036,"NAO Band (2.5-8.5 yr)","5-6",5.9
+"AMO","CESM2","CESM2 (High ECS Ref)","1850-2025",176,88,"SlowMode (>15 yr)","2-3",15.8,15.8,FALSE,11.5,0.126,"NAO Band (2.5-8.5 yr)","5-6",6.1
+"PDO","Observed","Observed (NOAA ERSSTv5)","1870-2026",157,79,"SlowMode (>15 yr)","1-2",51.3,51.3,FALSE,18.1,0.061,"ENSO Band (2.5-8.5 yr)","3-4",5.8
+"PDO","CanESM5","CanESM5 (High ECS)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",196.1,196.1,FALSE,38.2,0.157,"ENSO Band (2.5-8.5 yr)","None",NA
+"PDO","EC_Earth3","EC-Earth3 (Mid ECS)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",140.3,140.3,FALSE,38,0.038,"ENSO Band (2.5-8.5 yr)","5-6",6.7
+"PDO","MIROC6","MIROC6 (Low ECS)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",NA,5.2,TRUE,22.5,0.122,"ENSO Band (2.5-8.5 yr)","1-2",5.2
+"PDO","CESM2","CESM2 (High ECS Ref)","1850-2025",176,88,"SlowMode (>15 yr)","1-2",24.5,24.5,FALSE,17.1,0.052,"ENSO Band (2.5-8.5 yr)","3-4",4
+"SOI","Observed","Observed (CRU)","1866-2025",160,80,"ENSOMode (2.0-7.5 yr)","1-2",6.2,6.2,FALSE,8.2,0.165,"IPO Band (>15 yr)","None",NA
+"SOI","CanESM5","CanESM5 (High ECS)","1850-2025",176,88,"ENSOMode (2.0-7.5 yr)","6-7",7.2,7.2,FALSE,4.7,0.305,"IPO Band (>15 yr)","1-2",20
+"SOI","EC_Earth3","EC-Earth3 (Mid ECS)","1850-2025",176,88,"ENSOMode (2.0-7.5 yr)","2-3",5.4,5.4,FALSE,10.7,0.058,"IPO Band (>15 yr)","None",NA
+"SOI","MIROC6","MIROC6 (Low ECS)","1850-2025",176,88,"ENSOMode (2.0-7.5 yr)","1-2",5.2,5.2,FALSE,26.3,0.151,"IPO Band (>15 yr)","None",NA
+"SOI","CESM2","CESM2 (High ECS Ref)","1850-2025",176,88,"ENSOMode (2.0-7.5 yr)","1-2",3.3,3.3,FALSE,8.7,0.213,"IPO Band (>15 yr)","None",NA
